@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -11,6 +11,7 @@ import { compileMission, estimateTokens } from '../lib/lifecycle.mjs';
 import { appendHistory, createPromptPassport, readHistory, verifyPromptPassport } from '../lib/passport.mjs';
 import { exportWorkflowToSkill } from '../lib/skill-export.mjs';
 import { classifyTask, TASK_CLASS_IDS } from '../lib/task-classes.mjs';
+import { extractClaudeResult, validateSkillDirectory, verifyHostInstalls } from '../scripts/verify-host-installs.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -157,4 +158,90 @@ test('CLI exposes classes, discover, compile, adapt, passport, and export-skill 
   const d4 = io();
   assert.equal(await run(['adapt', '--prompt', 'Audit MCP permissions', '--target', 'hermes', '--json'], d4), 0);
   assert.equal(JSON.parse(d4.out.stdout[0]).adapted.target, 'hermes');
+});
+
+test('verify-host-installs helpers parse claude JSON results and enforce SKILL.md guards', () => {
+  const fromArray = extractClaudeResult(JSON.stringify([
+    { type: 'system', subtype: 'init' },
+    { type: 'result', is_error: false, subtype: 'success', result: 'SMOKE_OK' },
+  ]));
+  assert.equal(fromArray.ok, true);
+  assert.equal(fromArray.result_type, 'result');
+  assert.equal(fromArray.result_preview, 'SMOKE_OK');
+
+  const fromErrorObj = extractClaudeResult(JSON.stringify({
+    type: 'result',
+    is_error: true,
+    terminal_reason: 'api_error',
+    result: 'Login expired',
+  }));
+  assert.equal(fromErrorObj.ok, false);
+  assert.equal(fromErrorObj.is_error, true);
+  assert.equal(fromErrorObj.terminal_reason, 'api_error');
+
+  assert.equal(extractClaudeResult('{bad-json').parsed, false);
+
+  const repoSkillsCheck = validateSkillDirectory(path.join(root, 'skills'));
+  assert.equal(repoSkillsCheck.ok, true);
+  assert.ok(repoSkillsCheck.skill_count >= 4);
+
+  const badRoot = mkdtempSync(path.join(tmpdir(), 'pe-bad-skill-'));
+  mkdirSync(path.join(badRoot, 'broken-skill'), { recursive: true });
+  writeFileSync(path.join(badRoot, 'broken-skill', 'SKILL.md'), '---\nname: broken-skill\ndescription: bad\n---\nUse $1 here.\n');
+  writeFileSync(path.join(badRoot, 'broken-skill', 'manifest.json'), '{not-json');
+  const badCheck = validateSkillDirectory(badRoot);
+  assert.equal(badCheck.ok, false);
+  assert.ok(badCheck.errors.some((e) => e.includes('$<digit>')));
+  assert.ok(badCheck.errors.some((e) => e.includes('Built on SIP')));
+  assert.ok(badCheck.errors.some((e) => e.includes('invalid JSON')));
+});
+
+test('verifyHostInstalls runs all 6 target checks inside an isolated tmpdir sandbox without touching home', () => {
+  const sandbox = mkdtempSync(path.join(tmpdir(), 'pe-sandbox-unit-'));
+  const fakeHome = mkdtempSync(path.join(tmpdir(), 'pe-fake-home-'));
+  try {
+    const probed = [];
+    const receipt = verifyHostInstalls({
+      rootDir: root,
+      sandboxDir: sandbox,
+      homeDir: fakeHome,
+      cliProber: (bin) => {
+        probed.push(bin);
+        return { binary: bin, available: true, exit_code: 0, version: `${bin}-mock 1.0.0`, error: null };
+      },
+      claudeRunner: () => ({
+        executed: true,
+        exit_code: 0,
+        spawn_error: null,
+        parsed: true,
+        ok: true,
+        is_error: false,
+        result_type: 'result',
+        terminal_reason: null,
+        subtype: 'success',
+        result_preview: 'SMOKE_OK',
+      }),
+    });
+
+    assert.equal(receipt.ok, true);
+    assert.equal(receipt.sandbox_only, true);
+    assert.equal(receipt.live_home_dirs_modified, false);
+    assert.deepEqual(probed, ['node', 'claude', 'codex', 'gemini', 'opencode', 'hermes']);
+    assert.equal(receipt.summary.total_targets, 6);
+    assert.equal(receipt.summary.verified_local_install, 1);
+    assert.equal(receipt.summary.verified_adapter_bundle, 4);
+    assert.equal(receipt.summary.documented_manual, 1);
+    assert.equal(receipt.summary.failed, 0);
+    assert.equal(receipt.targets.claude.status, 'VERIFIED_LOCAL_INSTALL');
+    assert.equal(receipt.targets.codex.status, 'VERIFIED_ADAPTER_BUNDLE');
+    assert.equal(receipt.targets.gemini.status, 'VERIFIED_ADAPTER_BUNDLE');
+    assert.equal(receipt.targets.opencode.status, 'VERIFIED_ADAPTER_BUNDLE');
+    assert.equal(receipt.targets.hermes.status, 'VERIFIED_ADAPTER_BUNDLE');
+    assert.equal(receipt.targets.chatgpt.status, 'DOCUMENTED_MANUAL');
+    assert.equal(existsSync(path.join(fakeHome, '.claude')), false);
+    assert.equal(existsSync(path.join(sandbox, 'claude-home', '.claude', 'agents', 'prompt-conductor.md')), true);
+  } finally {
+    rmSync(sandbox, { recursive: true, force: true });
+    rmSync(fakeHome, { recursive: true, force: true });
+  }
 });
