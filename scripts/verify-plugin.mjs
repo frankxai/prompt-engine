@@ -2,6 +2,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { TASK_CLASS_IDS } from '../lib/task-classes.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const errors = [];
@@ -31,6 +32,12 @@ if (!existsSync(skillsRoot)) {
 } else {
   const dirs = readdirSync(skillsRoot, { withFileTypes: true }).filter((d) => d.isDirectory());
   if (dirs.length < 4) errors.push(`Expected at least 4 local skills, found ${dirs.length}`);
+  if (claudePlugin.stats?.skills !== dirs.length) {
+    errors.push(`.claude-plugin/plugin.json stats.skills (${claudePlugin.stats?.skills}) !== ${dirs.length}`);
+  }
+  if (claudePlugin.stats?.task_classes !== TASK_CLASS_IDS.length) {
+    errors.push(`.claude-plugin/plugin.json stats.task_classes (${claudePlugin.stats?.task_classes}) !== ${TASK_CLASS_IDS.length}`);
+  }
   for (const dir of dirs) {
     const skillMdPath = path.join(skillsRoot, dir.name, 'SKILL.md');
     const manifestPath = path.join(skillsRoot, dir.name, 'manifest.json');
