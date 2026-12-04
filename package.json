@@ -38,6 +38,7 @@
     "eval": "promptfoo eval",
     "validate": "node bin/validate-task-catalog.mjs",
     "verify:plugin": "node scripts/verify-plugin.mjs",
+    "verify:installs": "node scripts/verify-host-installs.mjs",
     "test": "node --test test/*.test.mjs"
   },
   "devDependencies": {

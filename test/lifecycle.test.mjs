@@ -245,3 +245,51 @@ test('verifyHostInstalls runs all 6 target checks inside an isolated tmpdir sand
     rmSync(fakeHome, { recursive: true, force: true });
   }
 });
+
+test('discoverWorkspaceContext finds 2-level categorized skills and gemini/opencode roots', () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'pe-cat-skills-'));
+  try {
+    mkdirSync(path.join(dir, 'skills', 'mcp', 'mcp-least-privilege'), { recursive: true });
+    writeFileSync(path.join(dir, 'skills', 'mcp', 'mcp-least-privilege', 'SKILL.md'), '---\nname: mcp-least-privilege\n---\n');
+    mkdirSync(path.join(dir, '.gemini', 'skills', 'my-gemini-skill'), { recursive: true });
+    writeFileSync(path.join(dir, '.gemini', 'skills', 'my-gemini-skill', 'SKILL.md'), '---\nname: my-gemini-skill\n---\n');
+
+    const ctx = discoverWorkspaceContext(dir);
+    assert.ok(ctx.installed_skills.includes('skills/mcp/mcp-least-privilege'));
+    assert.ok(ctx.installed_skills.includes('.gemini/skills/my-gemini-skill'));
+
+    const mission = compileMission('Audit MCP server permissions and auth scopes', { context: ctx });
+    const mcpRec = mission.lifecycle.stage_2_context.recommended_skills.find((s) => s.name === 'mcp-least-privilege');
+    assert.equal(mcpRec?.installed_locally, true);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('compileMission emits explicit token_economics with zero local compile cost and unknown live spend', () => {
+  const mission = compileMission('Design an MCP gateway boundary with stop conditions');
+  const te = mission.lifecycle.stage_4_prompt_compilation.token_economics;
+  assert.equal(te.local_compile_cost_usd, 0);
+  assert.equal(te.live_execution_cost_usd, null);
+  assert.equal(te.delta_tokens_est, te.compiled_tokens_est - te.input_tokens_est);
+  assert.ok(Array.isArray(te.unknown_costs) && te.unknown_costs.length > 0);
+});
+
+test('exportWorkflowToSkill allows currency amounts ($49, $0.25) while blocking positional $1', () => {
+  const outRoot = mkdtempSync(path.join(tmpdir(), 'pe-currency-export-'));
+  try {
+    const currencyMission = compileMission('Compare a $49 local pack vs $0.25/run hosted API cost');
+    const currencyPassport = createPromptPassport(currencyMission);
+    const res = exportWorkflowToSkill(currencyMission, currencyPassport, outRoot, { slug: 'currency-safe-pack' });
+    assert.equal(res.slug, 'currency-safe-pack');
+
+    const positionalMission = compileMission('Run bash script passing $1 argument directly');
+    const positionalPassport = createPromptPassport(positionalMission);
+    assert.throws(
+      () => exportWorkflowToSkill(positionalMission, positionalPassport, outRoot, { slug: 'positional-blocked' }),
+      /\$<digit>/,
+    );
+  } finally {
+    rmSync(outRoot, { recursive: true, force: true });
+  }
+});
