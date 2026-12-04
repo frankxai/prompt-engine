@@ -25,6 +25,12 @@ node bin/hub.mjs passport --prompt "Audit MCP server auth" --history .prompt-eng
 
 # Distill a compiled workflow into a portable SKILL.md package
 node bin/hub.mjs export-skill --prompt "Audit MCP server auth" --slug mcp-auth-audit --out ./exported-skills --json
+
+# Audit a workspace for instruction bloat, MCP security hygiene, and portable skills
+node bin/hub.mjs doctor --workspace . --json
+
+# Run deterministic zero-dollar benchmark across all 10 task classes and safety guards
+node bin/hub.mjs benchmark --json
 ```
 
 ## Host compatibility

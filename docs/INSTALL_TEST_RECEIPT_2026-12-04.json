@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-04T17:42:20.644Z",
+  "generated_at": "2026-12-04T23:11:26.721Z",
   "package": {
     "name": "@frankxai/prompt-engine",
     "version": "0.2.0"
@@ -15,11 +15,11 @@
     "compile": {
       "ok": true,
       "mission_id": "mission_1cfbc6fa2715f19c",
-      "passport_id": "pp_b164f96d3d8635fe"
+      "passport_id": "pp_b63e4fc9399b1696"
     },
     "passport": {
       "ok": true,
-      "passport_id": "pp_719b2cc935ac0142",
+      "passport_id": "pp_69eaf1cd627d1a46",
       "history_count": 1
     },
     "export_skill": {

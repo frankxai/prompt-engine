@@ -48,6 +48,9 @@ npx @frankxai/prompt-engine agents            # the 13 agents
 npx @frankxai/prompt-engine flows             # the 8 flows and the agents each chains
 npx @frankxai/prompt-engine classes           # the 10 task classes and optimization strategies
 npx @frankxai/prompt-engine discover          # read-only workspace stack, MCP & skill discovery
+npx @frankxai/prompt-engine doctor            # audit AGENTS/CLAUDE lines, MCP hygiene & SKILL.md quality
+npx @frankxai/prompt-engine benchmark         # deterministic 10-class + fail-closed security benchmark
+npx @frankxai/prompt-engine audit-library --dir ../prompt-library --limit 25 # pattern.md quality audit
 npx @frankxai/prompt-engine install --dry-run # what install would change
 ```
 
