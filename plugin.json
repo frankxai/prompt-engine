@@ -1,0 +1,42 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "prompt-engine",
+  "version": "0.2.0",
+  "description": "Local-first prompt intelligence lifecycle compiler, 13-agent team, SHA-256 prompt passports, and cross-platform adapters for ChatGPT, Claude, Gemini, Codex, OpenCode, and Hermes.",
+  "author": {
+    "name": "Frank Riemer",
+    "email": "frank@frankx.ai",
+    "url": "https://frankx.ai"
+  },
+  "homepage": "https://github.com/frankxai/prompt-engine",
+  "repository": "https://github.com/frankxai/prompt-engine",
+  "license": "MIT",
+  "keywords": [
+    "prompt-intelligence",
+    "prompt-engineering",
+    "evaluation",
+    "prompt-passports",
+    "cross-platform",
+    "sip"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Starlight Prompt Engine",
+        "shortDescription": "Compile, adapt, and verify prompts across 10 task classes and 6 AI hosts.",
+        "longDescription": "Turns intent and local workspace context into strategy-selected mission contracts, SHA-256 Prompt Passports, evaluation rubrics, and portable SKILL.md packages.",
+        "developerName": "Frank Riemer",
+        "category": "Developer Tools",
+        "capabilities": ["Interactive", "Write"],
+        "websiteURL": "https://starlightintelligence.ai",
+        "privacyPolicyURL": "https://starlightintelligence.ai/privacy",
+        "defaultPrompt": [
+          "Compile this prompt into a bounded mission contract",
+          "Compress this status message without adding filler",
+          "Adapt this mission for Claude Code and Codex"
+        ],
+        "brandColor": "#C9A15C"
+      }
+    }
+  }
+}

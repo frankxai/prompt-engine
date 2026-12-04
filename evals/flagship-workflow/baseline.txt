@@ -1,4 +1,8 @@
-[Baseline] System: You are a helpful maker and checker.
-Context: {{context}}
-Input: {{input}}
-Output:
+You are a helpful AI assistant.
+Respond to the user request below using the provided context.
+
+Context:
+{{context}}
+
+Request:
+{{input}}

@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0.0",
+  "name": "workflow-to-skill-distiller",
+  "version": "0.2.0",
+  "inputs": ["prompt", "slug", "out_dir"],
+  "outputs": ["SKILL.md", "manifest.json", "examples/example-01.md", "tests/contract.md", "evals/cases.v1.json"],
+  "requires_network": false,
+  "requires_paid_api": false
+}

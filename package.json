@@ -1,7 +1,7 @@
 {
   "name": "@frankxai/prompt-engine",
-  "version": "0.1.0",
-  "description": "The 13-agent team that designs, optimizes, evaluates, and red-teams elite prompts across every major model family.",
+  "version": "0.2.0",
+  "description": "Local-first prompt intelligence lifecycle compiler, 13-agent team, SHA-256 prompt passports, and 6-platform adapters.",
   "license": "MIT",
   "type": "module",
   "author": "Frank Riemer <friemerx@gmail.com>",
@@ -15,15 +15,17 @@
   },
   "keywords": [
     "prompt-engineering",
+    "prompt-intelligence",
     "claude",
     "gpt",
     "gemini",
-    "llm",
+    "codex",
+    "opencode",
+    "hermes",
     "agents",
     "promptfoo",
     "evals",
-    "red-team",
-    "ifs"
+    "red-team"
   ],
   "engines": {
     "node": ">=22.0.0"
@@ -35,10 +37,8 @@
     "hub": "node bin/hub.mjs",
     "eval": "promptfoo eval",
     "validate": "node bin/validate-task-catalog.mjs",
+    "verify:plugin": "node scripts/verify-plugin.mjs",
     "test": "node --test test/*.test.mjs"
-  },
-  "devDependencies": {
-    "promptfoo": "^0.95.0"
   },
   "devDependencies": {
     "promptfoo": "^0.125.0"
@@ -47,9 +47,11 @@
     "bin/",
     "lib/",
     "agents/",
+    "skills/",
     "flows/",
     "schema/",
     "docs/",
+    "plugin.json",
     "LICENSE",
     "README.md"
   ],

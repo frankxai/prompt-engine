@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Prompt Engine Mission Packet v1.0.0",
+  "type": "object",
+  "required": ["schema_version", "mission_id", "content_sha256", "visibility", "lifecycle"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "mission_id": { "type": "string", "pattern": "^mission_[a-f0-9]{16}$" },
+    "content_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "visibility": { "type": "string", "enum": ["public", "private"] },
+    "lifecycle": {
+      "type": "object",
+      "required": [
+        "stage_1_intent",
+        "stage_2_context",
+        "stage_3_mission_architecture",
+        "stage_4_prompt_compilation",
+        "stage_5_execution",
+        "stage_6_evaluation",
+        "stage_7_learning",
+        "stage_8_reusable_capability"
+      ],
+      "properties": {
+        "stage_1_intent": { "type": "object" },
+        "stage_2_context": { "type": "object" },
+        "stage_3_mission_architecture": { "type": "object" },
+        "stage_4_prompt_compilation": { "type": "object" },
+        "stage_5_execution": { "type": "object" },
+        "stage_6_evaluation": { "type": "object" },
+        "stage_7_learning": { "type": "object" },
+        "stage_8_reusable_capability": { "type": "object" }
+      }
+    }
+  }
+}

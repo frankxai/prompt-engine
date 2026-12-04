@@ -27,17 +27,31 @@ Companion repo: [`frankxai/prompt-library`](https://github.com/frankxai/prompt-l
 # Requires Node 22+. Install the 13 agents into Claude Code (~/.claude/agents):
 npx @frankxai/prompt-engine install
 
-# Then, in any Claude Code session:
-#   "design a prompt for summarizing podcasts in my voice"   -> @prompt-conductor runs flow-design
+# Compile a prompt through the 8-stage intelligence lifecycle (v0.2.0):
+npx @frankxai/prompt-engine compile --prompt "Review MCP tool permissions before deploy" --workspace . --json
+
+# Compress a bloated communication prompt instead of making it longer:
+npx @frankxai/prompt-engine compile --prompt "Hi team just wanted to circle back and touch base to basically synergize around updating the Q4 launch timeline slide deck thanks" --task-class professional-communication --json
+
+# Adapt for ChatGPT, Claude, Gemini, Codex, OpenCode, or Hermes:
+npx @frankxai/prompt-engine adapt --prompt "Design an agent stop-condition gate" --target codex --json
+
+# Issue a SHA-256 Prompt Passport and distill into a portable SKILL.md package:
+npx @frankxai/prompt-engine passport --prompt "Audit MCP server auth" --history .prompt-engine/history.jsonl --json
+npx @frankxai/prompt-engine export-skill --prompt "Audit MCP server auth" --slug mcp-auth-audit --out ./exported-skills --json
 ```
 
-The flows run inside Claude Code; the CLI installs and describes them:
+The CLI also exposes the 13-agent flows and 10 task classes:
 
 ```bash
 npx @frankxai/prompt-engine agents            # the 13 agents
 npx @frankxai/prompt-engine flows             # the 8 flows and the agents each chains
+npx @frankxai/prompt-engine classes           # the 10 task classes and optimization strategies
+npx @frankxai/prompt-engine discover          # read-only workspace stack, MCP & skill discovery
 npx @frankxai/prompt-engine install --dry-run # what install would change
 ```
+
+See [the intelligence lifecycle architecture](docs/intelligence-lifecycle.md) for the 8-stage compiler, Prompt Passport schema, 4 local `skills/` packages, and local-first vs hosted boundary.
 
 Every command takes `--json` (exactly one JSON document on stdout) for agents and scripts. `install` never overwrites an agent you edited; a conflict stops the install unless you pass `--force`. Exit codes: 0 ok, 1 usage error or install conflict.
 
