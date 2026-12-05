@@ -54,7 +54,9 @@ test('exportIntegrationBlueprint compiles all 5 frontier targets safely with zer
         assert.match(result.artifact.worker_entrypoint_js, /execution_enabled: false/);
       } else if (target === 'vercel') {
         assert.equal(result.artifact.vercel_json.framework, 'nextjs');
-        assert.match(result.artifact.api_route_ts, /STARLIGHT_OPERATOR_TOKEN/);
+        assert.match(result.artifact.api_route_ts, /const expected = process\.env\.STARLIGHT_OPERATOR_TOKEN/);
+        assert.match(result.artifact.api_route_ts, /if \(!expected\)/);
+        assert.match(result.artifact.api_route_ts, /status: 503/);
       } else if (target === 'github-actions') {
         assert.match(result.artifact.workflow_yaml, /prompt-engine doctor/);
       }
