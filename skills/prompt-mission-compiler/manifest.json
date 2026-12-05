@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0.0",
+  "name": "prompt-mission-compiler",
+  "version": "0.2.0",
+  "inputs": ["prompt", "task_class_optional", "workspace_optional"],
+  "outputs": ["mission_packet_json", "compiled_prompt_markdown", "prompt_passport"],
+  "requires_network": false,
+  "requires_paid_api": false
+}

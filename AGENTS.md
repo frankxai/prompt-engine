@@ -33,7 +33,7 @@ This is the horizontal substrate that designs, optimizes, evaluates, and red-tea
 | `bin/hub.mjs` | CLI entry point (`prompt-engine` bin) |
 | `lib/task-packets.mjs` | Local composition, receipt validation, and dry-run issue adapter |
 | `docs/contributing.md` | Full contribution guide — read before adding an agent, flow, or technique tag |
-| `docs/quickstart.md`, `docs/cross-ai-guide.md` | User-facing setup docs |
+| `docs/QUICKSTART.md`, `docs/cross-ai-guide.md` | User-facing setup docs |
 
 ## Conventions
 

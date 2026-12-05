@@ -1,7 +1,7 @@
 {
   "name": "prompt-engine",
-  "version": "0.1.0",
-  "description": "Prompt Engine — the 13-agent team that designs, optimizes, evaluates, and red-teams elite prompts across every major model family (Claude, GPT, Gemini, Llama, Mistral, Qwen, DeepSeek). Composes the Starlight Intelligence Protocol (SIP).",
+  "version": "0.2.0",
+  "description": "Prompt Engine — local-first prompt intelligence lifecycle compiler, 13-agent team, SHA-256 prompt passports, and cross-platform adapters across ChatGPT, Claude, Gemini, Codex, OpenCode, and Hermes. Composes SIP.",
   "author": {
     "name": "Frank Riemer",
     "email": "frank@frankx.ai",
@@ -10,6 +10,7 @@
   "homepage": "https://github.com/frankxai/prompt-engine",
   "repository": "https://github.com/frankxai/prompt-engine",
   "license": "MIT",
+  "skills": "./skills/",
   "keywords": [
     "prompt-engineering",
     "prompt-design",
@@ -17,10 +18,11 @@
     "prompt-evaluation",
     "red-team",
     "claude",
-    "gpt-5",
-    "gemini-3",
-    "llama",
-    "mistral",
+    "gpt",
+    "gemini",
+    "codex",
+    "opencode",
+    "hermes",
     "agent-team",
     "sip"
   ],
@@ -32,15 +34,18 @@
     "model-family-coverage"
   ],
   "platforms": [
+    "chatgpt",
     "claude-code",
     "cursor",
     "cline",
     "codex",
-    "gemini-cli"
+    "gemini-cli",
+    "opencode",
+    "hermes"
   ],
   "engines": {
     "claude-code": ">=2.0.0",
-    "node": ">=20"
+    "node": ">=22"
   },
   "compose": {
     "extends": [
@@ -50,14 +55,16 @@
   },
   "stats": {
     "agents": 13,
-    "verified": "2026-05-27"
+    "skills": 4,
+    "task_classes": 10,
+    "verified": "2026-12-04"
   },
   "principles": [
+    "Strategy selection over blind prompt expansion",
     "Composable agents — conductor routes to specialists per task class",
-    "Cross-model excellence — every elite prompt tested on Claude + GPT + Gemini + OSS",
-    "Evaluation is the floor — prompts ship with promptfoo scores, not vibes",
-    "Red-team is the ceiling — adversarial probes precede publish",
-    "Atom-of-Thoughts + ReAct + CoT + Constitutional are first-class patterns"
+    "Local-first compilation and deterministic verification at zero API spend",
+    "Evaluation is the floor — prompts ship with rubrics and regression cases",
+    "Red-team and fail-closed privacy boundaries precede export"
   ],
   "attestation": "Built on SIP — Starlight Intelligence Protocol v1.1.1. License: MIT."
 }

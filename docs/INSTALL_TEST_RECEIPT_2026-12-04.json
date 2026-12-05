@@ -1,0 +1,262 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-05T03:32:02.772Z",
+  "package": {
+    "name": "@frankxai/prompt-engine",
+    "version": "0.2.0"
+  },
+  "sandbox_only": true,
+  "live_home_dirs_modified": false,
+  "cli_workflows": {
+    "version": {
+      "ok": true,
+      "output": "0.2.0"
+    },
+    "compile": {
+      "ok": true,
+      "mission_id": "mission_1cfbc6fa2715f19c",
+      "passport_id": "pp_eac39fc19fb323c0"
+    },
+    "passport": {
+      "ok": true,
+      "passport_id": "pp_45dcd44ff2ccef2e",
+      "history_count": 1
+    },
+    "export_skill": {
+      "ok": true,
+      "slug": "sandbox-mcp-audit",
+      "files": [
+        "SKILL.md",
+        "manifest.json",
+        "examples/example-01.md",
+        "tests/contract.md",
+        "evals/cases.v1.json"
+      ],
+      "errors": []
+    },
+    "install_agents": {
+      "ok": true,
+      "planned": 13,
+      "installed": 13,
+      "unchanged_on_rerun": 13
+    }
+  },
+  "cli_probes": {
+    "node": {
+      "binary": "node",
+      "available": true,
+      "exit_code": 0,
+      "version": "v24.22.1",
+      "error": null
+    },
+    "claude": {
+      "binary": "claude",
+      "available": true,
+      "exit_code": 0,
+      "version": "2.1.333 (Claude Code)",
+      "error": null
+    },
+    "codex": {
+      "binary": "codex",
+      "available": true,
+      "exit_code": 0,
+      "version": "codex-cli 0.174.0",
+      "error": null
+    },
+    "gemini": {
+      "binary": "gemini",
+      "available": true,
+      "exit_code": 0,
+      "version": "0.60.0",
+      "error": null
+    },
+    "opencode": {
+      "binary": "opencode",
+      "available": true,
+      "exit_code": 0,
+      "version": "opencode v2.2.5",
+      "error": null
+    },
+    "hermes": {
+      "binary": "hermes",
+      "available": true,
+      "exit_code": 0,
+      "version": "Hermes Agent v0.21.3 (2026.9.14) · upstream 69fd61b0",
+      "error": null
+    }
+  },
+  "claude_smoke_check": {
+    "executed": true,
+    "exit_code": 1,
+    "spawn_error": null,
+    "parsed": true,
+    "ok": false,
+    "is_error": true,
+    "result_type": "result",
+    "terminal_reason": "api_error",
+    "subtype": "success",
+    "result_preview": "Login expired · Run /login to sign in again, or re-authenticate your Anthropic profile"
+  },
+  "targets": {
+    "chatgpt": {
+      "target": "chatgpt",
+      "status": "DOCUMENTED_MANUAL",
+      "adapt_ok": true,
+      "cli_probe": null,
+      "bundle_verified": true,
+      "local_install_verified": false,
+      "notes": "ChatGPT Projects / Custom GPT has no local CLI binary; adapted Project Instructions + manual paste fallback verified in sandbox."
+    },
+    "claude": {
+      "target": "claude",
+      "status": "VERIFIED_LOCAL_INSTALL",
+      "adapt_ok": true,
+      "cli_probe": {
+        "binary": "claude",
+        "available": true,
+        "exit_code": 0,
+        "version": "2.1.333 (Claude Code)",
+        "error": null
+      },
+      "manifest": {
+        "path": ".claude-plugin/plugin.json",
+        "ok": true,
+        "version": "0.2.0"
+      },
+      "skills_verified": {
+        "ok": true,
+        "skill_count": 5,
+        "skills": [
+          "prompt-mission-compiler",
+          "prompt-model-adapter",
+          "prompt-passport-and-rubric",
+          "sandbox-mcp-audit",
+          "workflow-to-skill-distiller"
+        ],
+        "errors": []
+      },
+      "local_install_verified": true,
+      "notes": "Native `install` copied 13 agents + 5 skills in sandbox; sterile `claude -p` smoke ok=false (Login expired · Run /login to sign in again, or re-authenticate your Anthropic profile)."
+    },
+    "gemini": {
+      "target": "gemini",
+      "status": "VERIFIED_ADAPTER_BUNDLE",
+      "adapt_ok": true,
+      "cli_probe": {
+        "binary": "gemini",
+        "available": true,
+        "exit_code": 0,
+        "version": "0.60.0",
+        "error": null
+      },
+      "manifest": null,
+      "skills_verified": {
+        "ok": true,
+        "skill_count": 5,
+        "skills": [
+          "prompt-mission-compiler",
+          "prompt-model-adapter",
+          "prompt-passport-and-rubric",
+          "sandbox-mcp-audit",
+          "workflow-to-skill-distiller"
+        ],
+        "errors": []
+      },
+      "local_install_verified": false,
+      "notes": "Adapted prompt, 5 SKILL.md packages, and local CLI probe (0.60.0) verified in sandbox without touching live user dirs."
+    },
+    "codex": {
+      "target": "codex",
+      "status": "VERIFIED_ADAPTER_BUNDLE",
+      "adapt_ok": true,
+      "cli_probe": {
+        "binary": "codex",
+        "available": true,
+        "exit_code": 0,
+        "version": "codex-cli 0.174.0",
+        "error": null
+      },
+      "manifest": {
+        "path": ".codex-plugin/plugin.json",
+        "ok": true,
+        "version": "0.2.0"
+      },
+      "skills_verified": {
+        "ok": true,
+        "skill_count": 5,
+        "skills": [
+          "prompt-mission-compiler",
+          "prompt-model-adapter",
+          "prompt-passport-and-rubric",
+          "sandbox-mcp-audit",
+          "workflow-to-skill-distiller"
+        ],
+        "errors": []
+      },
+      "local_install_verified": false,
+      "notes": "Adapted prompt, 5 SKILL.md packages, and local CLI probe (codex-cli 0.174.0) verified in sandbox without touching live user dirs."
+    },
+    "opencode": {
+      "target": "opencode",
+      "status": "VERIFIED_ADAPTER_BUNDLE",
+      "adapt_ok": true,
+      "cli_probe": {
+        "binary": "opencode",
+        "available": true,
+        "exit_code": 0,
+        "version": "opencode v2.2.5",
+        "error": null
+      },
+      "manifest": null,
+      "skills_verified": {
+        "ok": true,
+        "skill_count": 5,
+        "skills": [
+          "prompt-mission-compiler",
+          "prompt-model-adapter",
+          "prompt-passport-and-rubric",
+          "sandbox-mcp-audit",
+          "workflow-to-skill-distiller"
+        ],
+        "errors": []
+      },
+      "local_install_verified": false,
+      "notes": "Adapted prompt, 5 SKILL.md packages, and local CLI probe (opencode v2.2.5) verified in sandbox without touching live user dirs."
+    },
+    "hermes": {
+      "target": "hermes",
+      "status": "VERIFIED_ADAPTER_BUNDLE",
+      "adapt_ok": true,
+      "cli_probe": {
+        "binary": "hermes",
+        "available": true,
+        "exit_code": 0,
+        "version": "Hermes Agent v0.21.3 (2026.9.14) · upstream 69fd61b0",
+        "error": null
+      },
+      "manifest": null,
+      "skills_verified": {
+        "ok": true,
+        "skill_count": 5,
+        "skills": [
+          "prompt-mission-compiler",
+          "prompt-model-adapter",
+          "prompt-passport-and-rubric",
+          "sandbox-mcp-audit",
+          "workflow-to-skill-distiller"
+        ],
+        "errors": []
+      },
+      "local_install_verified": false,
+      "notes": "Adapted prompt, 5 SKILL.md packages, and local CLI probe (Hermes Agent v0.21.3 (2026.9.14) · upstream 69fd61b0) verified in sandbox without touching live user dirs."
+    }
+  },
+  "summary": {
+    "total_targets": 6,
+    "verified_local_install": 1,
+    "verified_adapter_bundle": 4,
+    "documented_manual": 1,
+    "failed": 0
+  },
+  "ok": true
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0.0",
+  "name": "prompt-passport-and-rubric",
+  "version": "0.2.0",
+  "inputs": ["prompt_or_mission", "parent_sha256_optional", "history_path_optional"],
+  "outputs": ["prompt_passport_json", "history_jsonl_entry", "evaluation_rubric"],
+  "requires_network": false,
+  "requires_paid_api": false
+}

@@ -1,0 +1,38 @@
+{
+  "name": "prompt-engine",
+  "version": "0.2.0",
+  "description": "Local-first prompt intelligence lifecycle compiler, 13-agent team, SHA-256 prompt passports, and 6-platform adapters.",
+  "author": {
+    "name": "Frank Riemer",
+    "email": "frank@frankx.ai",
+    "url": "https://frankx.ai"
+  },
+  "homepage": "https://github.com/frankxai/prompt-engine",
+  "repository": "https://github.com/frankxai/prompt-engine",
+  "license": "MIT",
+  "skills": "./skills/",
+  "keywords": [
+    "prompt-intelligence",
+    "prompt-engineering",
+    "evals",
+    "promptfoo",
+    "codex"
+  ],
+  "interface": {
+    "displayName": "Starlight Prompt Engine",
+    "shortDescription": "Compile, adapt, and verify prompts across 10 task classes and 6 AI hosts.",
+    "longDescription": "Deepens prompt-engine with an 8-stage intelligence lifecycle, anti-bloat strategy selection, SHA-256 Prompt Passports, and portable SKILL.md export.",
+    "developerName": "Frank Riemer",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Write"],
+    "websiteURL": "https://starlightintelligence.ai",
+    "privacyPolicyURL": "https://starlightintelligence.ai/privacy",
+    "termsOfServiceURL": "https://starlightintelligence.ai/terms",
+    "defaultPrompt": [
+      "Compile this prompt into a bounded mission contract",
+      "Compress this update email without adding corporate filler",
+      "Export this verified workflow into a portable SKILL.md"
+    ],
+    "brandColor": "#C9A15C"
+  }
+}

@@ -27,21 +27,79 @@ Companion repo: [`frankxai/prompt-library`](https://github.com/frankxai/prompt-l
 # Requires Node 22+. Install the 13 agents into Claude Code (~/.claude/agents):
 npx @frankxai/prompt-engine install
 
-# Then, in any Claude Code session:
-#   "design a prompt for summarizing podcasts in my voice"   -> @prompt-conductor runs flow-design
+# Compile a prompt through the 8-stage intelligence lifecycle (v0.2.0):
+npx @frankxai/prompt-engine compile --prompt "Review MCP tool permissions before deploy" --workspace . --json
+
+# Compress a bloated communication prompt instead of making it longer:
+npx @frankxai/prompt-engine compile --prompt "Hi team just wanted to circle back and touch base to basically synergize around updating the Q4 launch timeline slide deck thanks" --task-class professional-communication --json
+
+# Adapt for ChatGPT, Claude, Gemini, Codex, OpenCode, or Hermes:
+npx @frankxai/prompt-engine adapt --prompt "Design an agent stop-condition gate" --target codex --json
+
+# Issue a SHA-256 Prompt Passport and distill into a portable SKILL.md package:
+npx @frankxai/prompt-engine passport --prompt "Audit MCP server auth" --history .prompt-engine/history.jsonl --json
+npx @frankxai/prompt-engine export-skill --prompt "Audit MCP server auth" --slug mcp-auth-audit --out ./exported-skills --json
 ```
 
-The flows run inside Claude Code; the CLI installs and describes them:
+The CLI also exposes the 13-agent flows and 10 task classes:
 
 ```bash
 npx @frankxai/prompt-engine agents            # the 13 agents
 npx @frankxai/prompt-engine flows             # the 8 flows and the agents each chains
+npx @frankxai/prompt-engine classes           # the 10 task classes and optimization strategies
+npx @frankxai/prompt-engine discover          # read-only workspace stack, MCP & skill discovery
+npx @frankxai/prompt-engine doctor            # audit AGENTS/CLAUDE lines, MCP hygiene & SKILL.md quality
+npx @frankxai/prompt-engine benchmark         # deterministic 10-class + fail-closed security benchmark
+npx @frankxai/prompt-engine audit-library --dir ../prompt-library --limit 25 # pattern.md quality audit
+npx @frankxai/prompt-engine repo-map          # generate read-only repository atlas for agents & humans
+npx @frankxai/prompt-engine export-blueprint --prompt "<goal>" --target n8n # compile composio/n8n/cloudflare/vercel/ci blueprint
+npx @frankxai/prompt-engine swarm-plan --prompt "<goal>" --repos prompt-engine,agentic-ops # plan Maker != Checker multi-repo lanes
+npx @frankxai/prompt-engine mcp               # start zero-dep stdio MCP server (6 local/read-only tools)
 npx @frankxai/prompt-engine install --dry-run # what install would change
 ```
+
+See [the intelligence lifecycle architecture](docs/intelligence-lifecycle.md) for the 8-stage compiler, Prompt Passport schema, 4 local `skills/` packages, and local-first vs hosted boundary.
 
 Every command takes `--json` (exactly one JSON document on stdout) for agents and scripts. `install` never overwrites an agent you edited; a conflict stops the install unless you pass `--force`. Exit codes: 0 ok, 1 usage error or install conflict.
 
 To run the promptfoo evals from a clone: `npm install && npm run eval`.
+
+---
+
+## Frontier Integrations & Architecture Map
+
+Prompt Engine runs local-first at zero extra API cost (`local_compile_cost_usd: 0`) from initial intent classification through fail-closed blueprint export, SHA-256 Prompt Passport issuance, and portable `SKILL.md` distillation.
+
+```mermaid
+flowchart LR
+  I["Intent & Workspace Discovery"] --> C["8-Stage Compiler (10 Task Classes)"]
+  C --> B["Frontier Blueprints<br/>(Composio · n8n · Cloudflare · Vercel · GitHub Actions)"]
+  B --> P["SHA-256 Prompt Passport"]
+  P --> S["Local Skills<br/>(prompt-mission-compiler · prompt-model-adapter · prompt-passport-and-rubric · workflow-to-skill-distiller)"]
+```
+
+### Diagnostic, benchmark & blueprint commands
+
+```bash
+# Audit AGENTS.md / CLAUDE.md line budgets, MCP hygiene, and SKILL.md compliance
+node bin/hub.mjs doctor --workspace . --json
+
+# Run deterministic 10-class + fail-closed security benchmark ($0 local compile)
+node bin/hub.mjs benchmark --json
+
+# Export a fail-closed blueprint (execution_enabled: false, env-refs only)
+node bin/hub.mjs export-blueprint --prompt "Audit MCP server tools safely" --target composio --json
+node bin/hub.mjs export-blueprint --prompt "Orchestrate PR quality gate" --target n8n --out ./blueprints --json
+node bin/hub.mjs export-blueprint --prompt "Deploy edge health probe" --target cloudflare --json
+node bin/hub.mjs export-blueprint --prompt "Expose bounded compile route" --target vercel --json
+node bin/hub.mjs export-blueprint --prompt "Run CI quality & doctor gate" --target github-actions --json
+```
+
+All five blueprint targets (`composio`, `n8n`, `cloudflare`, `vercel`, `github-actions` in [`lib/integrations.mjs`](./lib/integrations.mjs)) refuse flagged instruction-injection patterns, require explicit `--destination-visibility private` when exporting private missions, keep `execution_enabled: false`, and reference environment variables rather than embedding credentials.
+
+Companion repositories in the Starlight intelligence ecosystem:
+- [`frankxai/skills`](https://github.com/frankxai/skills) — MIT architect skill library and 12-criterion quality standard
+- [`frankxai/ai-architect`](https://github.com/frankxai/ai-architect) — AI Architect Conductor, C4/ADR kit, and local MCP server
 
 ## Local task packets
 
