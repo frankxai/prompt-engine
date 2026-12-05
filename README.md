@@ -51,6 +51,8 @@ npx @frankxai/prompt-engine discover          # read-only workspace stack, MCP &
 npx @frankxai/prompt-engine doctor            # audit AGENTS/CLAUDE lines, MCP hygiene & SKILL.md quality
 npx @frankxai/prompt-engine benchmark         # deterministic 10-class + fail-closed security benchmark
 npx @frankxai/prompt-engine audit-library --dir ../prompt-library --limit 25 # pattern.md quality audit
+npx @frankxai/prompt-engine repo-map          # generate read-only repository atlas for agents & humans
+npx @frankxai/prompt-engine export-blueprint --prompt "<goal>" --target n8n # compile composio/n8n/cloudflare/vercel/ci blueprint
 npx @frankxai/prompt-engine install --dry-run # what install would change
 ```
 

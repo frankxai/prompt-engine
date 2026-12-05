@@ -31,6 +31,12 @@ node bin/hub.mjs doctor --workspace . --json
 
 # Run deterministic zero-dollar benchmark across all 10 task classes and safety guards
 node bin/hub.mjs benchmark --json
+
+# Generate a Turn-0 Repository Atlas for agents & humans
+node bin/hub.mjs repo-map --workspace . --json
+
+# Compile a fail-closed integration blueprint (composio, n8n, cloudflare, vercel, github-actions)
+node bin/hub.mjs export-blueprint --prompt "Orchestrate PR quality gate with approval" --target n8n --json
 ```
 
 ## Host compatibility

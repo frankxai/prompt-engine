@@ -41,6 +41,7 @@
     "verify:installs": "node scripts/verify-host-installs.mjs",
     "doctor": "node bin/hub.mjs doctor",
     "benchmark": "node bin/hub.mjs benchmark",
+    "repo-map": "node bin/hub.mjs repo-map",
     "test": "node --test test/*.test.mjs"
   },
   "devDependencies": {
