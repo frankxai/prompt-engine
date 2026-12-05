@@ -37,6 +37,12 @@ node bin/hub.mjs repo-map --workspace . --json
 
 # Compile a fail-closed integration blueprint (composio, n8n, cloudflare, vercel, github-actions)
 node bin/hub.mjs export-blueprint --prompt "Orchestrate PR quality gate with approval" --target n8n --json
+
+# Plan non-overlapping Maker != Checker swarm lanes across repositories
+node bin/hub.mjs swarm-plan --prompt "Upgrade edge APIs and blueprints" --repos prompt-engine,agentic-ops --json
+
+# Run zero-dependency STDIO MCP server (6 read-only/local tools)
+node bin/mcp.mjs
 ```
 
 ## Host compatibility

@@ -53,6 +53,8 @@ npx @frankxai/prompt-engine benchmark         # deterministic 10-class + fail-cl
 npx @frankxai/prompt-engine audit-library --dir ../prompt-library --limit 25 # pattern.md quality audit
 npx @frankxai/prompt-engine repo-map          # generate read-only repository atlas for agents & humans
 npx @frankxai/prompt-engine export-blueprint --prompt "<goal>" --target n8n # compile composio/n8n/cloudflare/vercel/ci blueprint
+npx @frankxai/prompt-engine swarm-plan --prompt "<goal>" --repos prompt-engine,agentic-ops # plan Maker != Checker multi-repo lanes
+npx @frankxai/prompt-engine mcp               # start zero-dep stdio MCP server (6 local/read-only tools)
 npx @frankxai/prompt-engine install --dry-run # what install would change
 ```
 
