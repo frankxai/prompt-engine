@@ -62,6 +62,43 @@ Every command takes `--json` (exactly one JSON document on stdout) for agents an
 
 To run the promptfoo evals from a clone: `npm install && npm run eval`.
 
+---
+
+## Frontier Integrations & Architecture Map
+
+Prompt Engine runs local-first at zero extra API cost (`local_compile_cost_usd: 0`) from initial intent classification through fail-closed blueprint export, SHA-256 Prompt Passport issuance, and portable `SKILL.md` distillation.
+
+```mermaid
+flowchart LR
+  I["Intent & Workspace Discovery"] --> C["8-Stage Compiler (10 Task Classes)"]
+  C --> B["Frontier Blueprints<br/>(Composio · n8n · Cloudflare · Vercel · GitHub Actions)"]
+  B --> P["SHA-256 Prompt Passport"]
+  P --> S["Local Skills<br/>(prompt-mission-compiler · prompt-model-adapter · prompt-passport-and-rubric · workflow-to-skill-distiller)"]
+```
+
+### Diagnostic, benchmark & blueprint commands
+
+```bash
+# Audit AGENTS.md / CLAUDE.md line budgets, MCP hygiene, and SKILL.md compliance
+node bin/hub.mjs doctor --workspace . --json
+
+# Run deterministic 10-class + fail-closed security benchmark ($0 local compile)
+node bin/hub.mjs benchmark --json
+
+# Export a fail-closed blueprint (execution_enabled: false, env-refs only)
+node bin/hub.mjs export-blueprint --prompt "Audit MCP server tools safely" --target composio --json
+node bin/hub.mjs export-blueprint --prompt "Orchestrate PR quality gate" --target n8n --out ./blueprints --json
+node bin/hub.mjs export-blueprint --prompt "Deploy edge health probe" --target cloudflare --json
+node bin/hub.mjs export-blueprint --prompt "Expose bounded compile route" --target vercel --json
+node bin/hub.mjs export-blueprint --prompt "Run CI quality & doctor gate" --target github-actions --json
+```
+
+All five blueprint targets (`composio`, `n8n`, `cloudflare`, `vercel`, `github-actions` in [`lib/integrations.mjs`](./lib/integrations.mjs)) refuse flagged instruction-injection patterns, require explicit `--destination-visibility private` when exporting private missions, keep `execution_enabled: false`, and reference environment variables rather than embedding credentials.
+
+Companion repositories in the Starlight intelligence ecosystem:
+- [`frankxai/skills`](https://github.com/frankxai/skills) — MIT architect skill library and 12-criterion quality standard
+- [`frankxai/ai-architect`](https://github.com/frankxai/ai-architect) — AI Architect Conductor, C4/ADR kit, and local MCP server
+
 ## Local task packets
 
 From a clone, compose a complete task brief using a stable ID:
